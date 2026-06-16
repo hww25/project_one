@@ -61,6 +61,34 @@ choice6 = st.radio(
     key="q6"
 )
 
+# 问题7
+choice7 = st.radio(
+    "7. 当工作压力很大时，你会：",
+    ["化压力为动力，加倍努力", "调整心态，寻找放松方式", "分析压力来源，制定应对策略", "与同事倾诉，寻求支持"],
+    key="q7"
+)
+
+# 问题8
+choice8 = st.radio(
+    "8. 在团队中，你更愿意扮演：",
+    ["领导者，引领方向", "协调者，促进沟通", "分析者，提供方案", "支持者，保障执行"],
+    key="q8"
+)
+
+# 问题9
+choice9 = st.radio(
+    "9. 面对新的挑战，你通常：",
+    ["兴奋不已，跃跃欲试", "谨慎评估，稳步推进", "分析风险，制定计划", "寻求经验，借鉴他人"],
+    key="q9"
+)
+
+# 问题10
+choice10 = st.radio(
+    "10. 你更喜欢怎样的生活节奏：",
+    ["充实忙碌，充满激情", "平稳舒适，享受当下", "规律有序，追求效率", "灵活多变，随心而行"],
+    key="q10"
+)
+
 # 元素信息
 element_info = {
     "fire": {"name": "🔥 火元素", "index": 0},
@@ -174,6 +202,50 @@ if st.button("开始最终匹配") and st.session_state.phase == "main":
         st.session_state.water_score += 2
         st.session_state.thunder_score += 2
 
+    # 问题7评分
+    if choice7 == "化压力为动力，加倍努力":
+        st.session_state.fire_score += 5
+    elif choice7 == "调整心态，寻找放松方式":
+        st.session_state.water_score += 5
+    elif choice7 == "分析压力来源，制定应对策略":
+        st.session_state.thunder_score += 5
+    else:
+        st.session_state.fire_score += 2
+        st.session_state.water_score += 2
+
+    # 问题8评分
+    if choice8 == "领导者，引领方向":
+        st.session_state.fire_score += 5
+    elif choice8 == "协调者，促进沟通":
+        st.session_state.water_score += 5
+    elif choice8 == "分析者，提供方案":
+        st.session_state.thunder_score += 5
+    else:
+        st.session_state.water_score += 2
+        st.session_state.thunder_score += 2
+
+    # 问题9评分
+    if choice9 == "兴奋不已，跃跃欲试":
+        st.session_state.fire_score += 5
+    elif choice9 == "谨慎评估，稳步推进":
+        st.session_state.water_score += 5
+    elif choice9 == "分析风险，制定计划":
+        st.session_state.thunder_score += 5
+    else:
+        st.session_state.fire_score += 2
+        st.session_state.thunder_score += 2
+
+    # 问题10评分
+    if choice10 == "充实忙碌，充满激情":
+        st.session_state.fire_score += 5
+    elif choice10 == "平稳舒适，享受当下":
+        st.session_state.water_score += 5
+    elif choice10 == "规律有序，追求效率":
+        st.session_state.thunder_score += 5
+    else:
+        st.session_state.fire_score += 2
+        st.session_state.water_score += 2
+
     # 获取当前分数
     scores = {
         "fire": st.session_state.fire_score,
@@ -234,10 +306,10 @@ if st.session_state.phase == "result":
     user = st.session_state.final_score
 
     profiles = {
-        "🔥 烈焰型": [25, 8, 8],
-        "💧 潮汐型": [8, 25, 8],
-        "🌩️ 雷电型": [8, 8, 25],
-        "🌪️ 平衡游侠": [15, 15, 15]
+        "🔥 烈焰型": [42, 13, 13],
+        "💧 潮汐型": [13, 42, 13],
+        "🌩️ 雷电型": [13, 13, 42],
+        "🌪️ 平衡游侠": [25, 25, 25]
     }
 
     # 评价内容
@@ -281,9 +353,9 @@ if st.session_state.phase == "result":
                 (user[1] - coords[1]) ** 2 +
                 (user[2] - coords[2]) ** 2
             )
-            if dist < 8:
+            if dist < 12:
                 st.success(f"与 {title} 的距离: {dist:.2f} (高度匹配)")
-            elif dist < 15:
+            elif dist < 25:
                 st.info(f"与 {title} 的距离: {dist:.2f} (中等匹配)")
             else:
                 st.warning(f"与 {title} 的距离: {dist:.2f} (低匹配)")
@@ -336,9 +408,9 @@ if st.session_state.phase == "result":
         st.markdown("---")
         st.markdown("### 📊 得分详情")
         total = sum(user)
-        st.progress(user[0] / 35, text=f"🔥 火元素: {user[0]}分 ({user[0]/total*100:.1f}%)")
-        st.progress(user[1] / 35, text=f"💧 水元素: {user[1]}分 ({user[1]/total*100:.1f}%)")
-        st.progress(user[2] / 35, text=f"🌩️ 雷元素: {user[2]}分 ({user[2]/total*100:.1f}%)")
+        st.progress(user[0] / 55, text=f"🔥 火元素: {user[0]}分 ({user[0]/total*100:.1f}%)")
+        st.progress(user[1] / 55, text=f"💧 水元素: {user[1]}分 ({user[1]/total*100:.1f}%)")
+        st.progress(user[2] / 55, text=f"🌩️ 雷元素: {user[2]}分 ({user[2]/total*100:.1f}%)")
 
     # 添加重置按钮
     if st.button("重新测试"):
